@@ -1,4 +1,5 @@
 require "palette_builder"("rider", {
+
   bg = "#191A1C",
   panel = "#1F2023",
   raised = "#27282B",
@@ -8,6 +9,7 @@ require "palette_builder"("rider", {
   bright = "#DFE1E5",
   muted = "#7A7E85",
   dim = "#4E5157",
+
   keyword = "#6C95EB",
   control = "#6C95EB",
   func = "#39CC9B",
@@ -20,14 +22,86 @@ require "palette_builder"("rider", {
   param = "#BDBDBD",
   special = "#D0D0D0",
   attr = "#C191FF",
+
   ok = "#6AAB73",
   warn = "#F2C55C",
   err = "#F75464",
   info = "#56A8F5",
+
 }, {
-  { "#BDBDBD", { "@variable.parameter", "@parameter", "@lsp.type.parameter" } },
-  { "#85C46C", { "Comment", "@comment", "@comment.documentation" } },
-  { "#E1BFFF", { "@lsp.type.enum", "@lsp.type.struct" } },
-  { "#C191FF", { "@module", "@lsp.type.namespace" } },
-  { "#66C3CC", { "@lsp.type.field", "@lsp.type.event" } },
+
+  -- Parameters
+  {
+    "#BDBDBD",
+    {
+      "@variable.parameter",
+      "@parameter",
+      "@lsp.type.parameter",
+    },
+  },
+
+  -- Comments
+  {
+    "#85C46C",
+    {
+      "Comment",
+      "@comment",
+      "@comment.documentation",
+    },
+  },
+
+  -- Structs / enums
+  {
+    "#E1BFFF",
+    {
+      "@lsp.type.enum",
+      "@lsp.type.struct",
+    },
+  },
+
+  -- Namespaces / modules
+  {
+    "#C191FF",
+    {
+      "@module",
+      "@lsp.type.namespace",
+    },
+  },
+
+  -- Fields
+  {
+    "#66C3CC",
+    {
+      "@lsp.type.field",
+      "@lsp.type.field.cs",
+    },
+  },
+
+  -- Events
+  {
+    "#ED94C0",
+    {
+      "@lsp.type.event",
+      "@lsp.type.event.cs",
+    },
+  },
+
+  -- Constants
+  {
+    "#66C3CC",
+    {
+      "Constant",
+      "@constant",
+      "@constant.macro",
+      "@lsp.type.constant",
+      "@lsp.type.constant.cs",
+      "@lsp.type.enumMember",
+      "@lsp.typemod.constant.static",
+      "@lsp.typemod.constant.static.cs",
+    },
+    {
+      bold = true,
+    },
+  },
+
 })
