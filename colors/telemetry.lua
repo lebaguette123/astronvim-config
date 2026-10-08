@@ -38,5 +38,7 @@ require "palette_builder"("telemetry", {
   -- the builder has no tag groups, so markup (TSX, HTML, XAML, Svelte) is covered here
   { "#66D1C1", { "@tag", "@tag.builtin" } }, -- tag names (aqua, same as types)
   { "#76828F", { "@tag.delimiter" } }, -- < > />
-  { "#E595BE", { "@tag.attribute" } }, -- attribute names
+  { "#E595BE", { "@tag.attribute" } },
+  { "#9AA6B2", { "@lsp.typemod.variable.defaultLibrary" } },
+  { "#84A7F0", { "Typedef" } }, -- attribute names
 })
