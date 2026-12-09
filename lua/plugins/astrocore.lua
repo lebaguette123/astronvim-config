@@ -1,9 +1,23 @@
 --if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
 
--- AstroCore provides a central place to modify mappings, vim options, autocommands, and more!
--- Configuration documentation can be found with `:h astrocore`
--- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
---       as this provides autocomplete and documentation while editing
+-- Resolve the real MSIX pwsh.exe path to bypass the WindowsApps execution alias
+local function get_pwsh_path()
+  if vim.fn.has "win32" ~= 1 then return "pwsh" end
+
+  -- 1. Try fast globbing first
+  local matches = vim.fn.glob("C:/Program Files/WindowsApps/Microsoft.PowerShell_*/pwsh.exe", false, true)
+  if #matches > 0 then
+    table.sort(matches)
+    return matches[#matches]
+  end
+
+  -- 2. Fallback: ask PowerShell for its own process path if WindowsApps listing is restricted
+  local out = vim.fn.system { "pwsh.exe", "-NoLogo", "-NoProfile", "-Command", "(Get-Process -Id $PID).Path" }
+  local clean_path = vim.trim(out)
+  if vim.v.shell_error == 0 and clean_path ~= "" then return clean_path end
+
+  return "pwsh.exe"
+end
 
 ---@type LazySpec
 return {
@@ -45,10 +59,10 @@ return {
         spell = false, -- sets vim.opt.spell
         signcolumn = "yes", -- sets vim.opt.signcolumn to yes
         wrap = false, -- sets vim.opt.wrap
-        shell = "pwsh.exe",
+        shell = get_pwsh_path(),
         shellcmdflag = "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;",
         shellredir = "-RedirectStandardOutput %s -NoNewWindow -Wait",
-        shellpipe = "2>&1 | Out-File -Encoding UTF8 %s",
+        shellpipe = "2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode",
         shellquote = "",
         shellxquote = "",
       },
