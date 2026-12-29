@@ -1,16 +1,21 @@
--- Resolve and quote the real MSIX pwsh.exe path
-local function get_pwsh()
+-- Resolve the real MSIX pwsh.exe path
+local function get_pwsh_path()
   local alias = vim.fn.expand "$LOCALAPPDATA/Microsoft/WindowsApps/pwsh.exe"
   local uv = vim.uv or vim.loop
 
   local target = uv.fs_readlink(alias)
   if target and target ~= "" then
     target = target:gsub("^\\\\%?\\", "")
-    return '"' .. target .. '"'
+    return target
   end
 
   return "pwsh.exe"
 end
+
+local pwsh_path = get_pwsh_path()
+
+-- Lazy.nvim uses uv.spawn, which requires an unquoted executable path.
+vim.env.SHELL = pwsh_path
 
 ---@type LazySpec
 return {
@@ -41,7 +46,7 @@ return {
         spell = false,
         signcolumn = "yes",
         wrap = false,
-        shell = get_pwsh(),
+        shell = '"' .. pwsh_path .. '"',
         shellcmdflag = "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;",
         shellredir = '2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode',
         shellpipe = "2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode",
